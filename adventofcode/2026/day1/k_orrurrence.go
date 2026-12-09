@@ -6,10 +6,9 @@ import (
 	"strings"
 )
 
-func TopKOccurrenceMultiply(input string, k int) int {
+func KOccurrenceMultiply(input string, k int, h *NodeHeap) int {
 	var (
 		mp   = make(map[string]*Node)
-		h    = NewNodeHeap()
 		topK = make([]*Node, 0)
 		mlt  = 1
 	)

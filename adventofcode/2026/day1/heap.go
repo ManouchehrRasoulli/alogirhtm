@@ -12,40 +12,54 @@ type Node struct {
 	Index      int
 }
 
-type NodeHeap []*Node
+func MaxFunc(a, b *Node) bool {
+	return a.Occurrence > b.Occurrence
+}
 
-func NewNodeHeap() *NodeHeap {
-	h := &NodeHeap{}
+func MinFunc(a, b *Node) bool {
+	return a.Occurrence < b.Occurrence
+}
+
+type NodeHeap struct {
+	nodes   []*Node
+	cmpFunc func(a, b *Node) bool
+}
+
+func NewNodeHeap(cmfFunc func(a, b *Node) bool) *NodeHeap {
+	h := &NodeHeap{
+		nodes:   make([]*Node, 0),
+		cmpFunc: cmfFunc,
+	}
 	heap.Init(h)
 	return h
 }
 
 func (m *NodeHeap) Len() int {
-	return len(*m)
+	return len(m.nodes)
 }
 
 func (m *NodeHeap) Less(i, j int) bool {
-	return (*m)[i].Occurrence > (*m)[j].Occurrence
+	return m.cmpFunc(m.nodes[i], m.nodes[j])
 }
 
 func (m *NodeHeap) Swap(i, j int) {
-	(*m)[i], (*m)[j] = (*m)[j], (*m)[i]
-	(*m)[i].Index = i
-	(*m)[j].Index = j
+	m.nodes[i], m.nodes[j] = m.nodes[j], m.nodes[i]
+	m.nodes[i].Index = i
+	m.nodes[j].Index = j
 }
 
 func (m *NodeHeap) Push(x any) {
 	xn := x.(*Node)
 	xn.Index = m.Len()
-	*m = append(*m, xn)
+	m.nodes = append(m.nodes, xn)
 }
 
 func (m *NodeHeap) Pop() any {
-	old := *m
+	old := m.nodes
 	n := len(old)
 	node := old[n-1]
 	node.Index = -1
-	*m = old[0 : n-1]
+	m.nodes = old[0 : n-1]
 	return node
 }
 
@@ -56,7 +70,7 @@ func (m *NodeHeap) Update(node *Node, occurrence int) {
 
 func (m *NodeHeap) String() string {
 	var sb strings.Builder
-	for _, n := range *m {
+	for _, n := range m.nodes {
 		sb.WriteString(fmt.Sprintf("->{id:%s, occurrence:%d, index:%d}", n.Id, n.Occurrence, n.Index))
 	}
 	return sb.String()
