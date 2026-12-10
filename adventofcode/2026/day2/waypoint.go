@@ -1,17 +1,15 @@
 package day2
 
-type Waypoint rune
-
 const (
-	Red    Waypoint = 'r'
-	Orange          = 'o'
-	Yellow          = 'y'
-	Green           = 'g'
-	Blue            = 'b'
-	Violet          = 'v'
+	Red    byte = 'r'
+	Orange      = 'o'
+	Yellow      = 'y'
+	Green       = 'g'
+	Blue        = 'b'
+	Violet      = 'v'
 )
 
-var pointIndex = map[Waypoint]int{
+var pointIndex = map[byte]int{
 	Red:    0,
 	Orange: 1,
 	Yellow: 2,
@@ -20,7 +18,7 @@ var pointIndex = map[Waypoint]int{
 	Violet: 5,
 }
 
-func Distance(a, b Waypoint) int {
+func Distance(a, b byte) int {
 	var (
 		aIndex = pointIndex[a]
 		bIndex = pointIndex[b]

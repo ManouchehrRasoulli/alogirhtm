@@ -3,7 +3,7 @@ package day1
 import "testing"
 
 func TestPart1KOccurrenceMultiplySample1(t *testing.T) {
-	t.Log(KOccurrenceMultiply(sample1, 3, NewNodeHeap(MaxFunc))) //186276
+	t.Log(KOccurrenceMultiply(sample, 3, NewNodeHeap(MaxFunc))) //186276
 }
 
 func TestPart1KOccurrenceMultiplyPuzzle(t *testing.T) {
@@ -11,7 +11,7 @@ func TestPart1KOccurrenceMultiplyPuzzle(t *testing.T) {
 }
 
 func TestPart2KOccurrenceMultiplySample1(t *testing.T) {
-	t.Log(KOccurrenceMultiply(sample1, 3, NewNodeHeap(MinFunc))) //193050
+	t.Log(KOccurrenceMultiply(sample, 3, NewNodeHeap(MinFunc))) //193050
 }
 
 func TestPart2KOccurrenceMultiplyPuzzle(t *testing.T) {
