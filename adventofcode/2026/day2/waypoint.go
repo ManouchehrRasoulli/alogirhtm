@@ -34,3 +34,20 @@ func Distance(a, b byte) int {
 
 	return len(pointIndex) - (aIndex - bIndex)
 }
+
+func NexBestChoice(a byte, others []byte) (byte, int) {
+	var (
+		distance = 0
+		other    byte
+	)
+
+	for _, b := range others {
+		ds := Distance(a, b)
+		if ds > distance {
+			distance = ds
+			other = b
+		}
+	}
+
+	return other, distance
+}
