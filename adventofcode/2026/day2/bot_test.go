@@ -1,40 +1,35 @@
 package day2
 
-import "testing"
+import (
+	"strconv"
+	"strings"
+	"testing"
+)
 
 func TestExecutePart1Samples(t *testing.T) {
-	table := []struct {
+	var table []struct {
 		name     string
 		program  string
 		expected int
-	}{
-		{
-			name:     "obbvb",
-			program:  "obbvb",
-			expected: 16,
-		},
-		{
-			name:     "roygbv",
-			program:  "roygbv",
-			expected: 11,
-		},
-		{
-			name:     "vbgyor",
-			program:  "vbgyor",
-			expected: 30,
-		},
-		{
-			name:     "vvvvvv",
-			program:  "vvvvvv",
-			expected: 35,
-		},
 	}
+	for _, line := range strings.Split(sample, "\n") {
+		sp := strings.Split(line, " ")
+		program := sp[0]
+		expected, _ := strconv.Atoi(sp[1])
+		table = append(table, struct {
+			name     string
+			program  string
+			expected int
+		}{name: program, program: program, expected: expected})
+	}
+
 	for _, tt := range table {
 		t.Run(tt.name, func(t *testing.T) {
 			got := Execute(tt.program)
 			if got != tt.expected {
 				t.Errorf("Execute(%s) = got %d, expected %d", tt.program, got, tt.expected)
 			}
+			t.Logf("Execute(%s) = %d", tt.program, got)
 		})
 	}
 }
