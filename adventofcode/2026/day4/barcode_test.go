@@ -44,3 +44,8 @@ func TestRequiredInstructionsPart1Puzzle(t *testing.T) {
 	}
 	t.Log(total) //8064
 }
+
+func TestRequiredInstructionsPart2Puzzle(t *testing.T) {
+	noNewLine := strings.Replace(puzzle, "\n", "", -1)
+	t.Log(RequiredInstructions(noNewLine)) //1640
+}
