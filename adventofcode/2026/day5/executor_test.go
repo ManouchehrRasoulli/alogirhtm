@@ -1,9 +1,17 @@
 package day5
 
-import "testing"
+import (
+	"strconv"
+	"testing"
+)
 
-func TestExecuteSamplePart1(t *testing.T) {
+func TestCombinationsSamplePart1(t *testing.T) {
 	instructions := Parse(sample)
-	val := ExecuteInstructions(instructions)
-	t.Log(val) //4268
+	val := Combinations(instructions)
+	total := 0
+	for k, _ := range val {
+		ki, _ := strconv.Atoi(k)
+		total += ki
+	}
+	t.Logf("Combinations total: %d", total)
 }

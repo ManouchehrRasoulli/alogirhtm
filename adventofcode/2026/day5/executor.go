@@ -1,17 +1,26 @@
 package day5
 
-import "log"
+func Combinations(instructions []Instruction) map[string][][]int {
+	results := make(map[string][][]int)
 
-func ExecuteInstructions(instructions []Instruction) string {
-	var (
-		val = "0"
-	)
+	var generate func(start, depth int, input string, path []int)
 
-	for _, i := range instructions {
-		log.Println("Execute:", i, "Got:", val)
-		val = i.Execute(val)
-		log.Println("Result:", val)
+	generate = func(start, depth int, input string, path []int) {
+		if depth == 3 {
+			return
+		}
+
+		for i := start; i < len(instructions); i++ {
+			next := instructions[i].Execute(input)
+			nextPath := append(path, i)
+
+			results[next] = append(results[next], nextPath)
+
+			generate(i, depth+1, next, nextPath)
+		}
 	}
 
-	return val
+	generate(0, 0, "0", nil)
+
+	return results
 }
