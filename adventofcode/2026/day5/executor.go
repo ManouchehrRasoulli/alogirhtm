@@ -1,26 +1,62 @@
 package day5
 
-func Combinations(instructions []Instruction) map[string][][]int {
-	results := make(map[string][][]int)
+import (
+	"strconv"
+)
 
-	var generate func(start, depth int, input string, path []int)
+func ExecuteInstructions(instructions []Instruction) string {
+	var (
+		val = "0"
+	)
 
-	generate = func(start, depth int, input string, path []int) {
-		if depth == 3 {
-			return
+	for _, i := range instructions {
+		val = i.Execute(val)
+	}
+
+	return val
+}
+
+func Permutations(instructions []Instruction) <-chan []Instruction {
+	var (
+		out = make(chan []Instruction, 10)
+	)
+
+	go func() {
+		defer close(out)
+		var backtrack func([]Instruction)
+		backtrack = func(curr []Instruction) {
+			if len(curr) == 3 {
+				out <- append([]Instruction{}, curr...)
+				return
+			}
+			for i := 0; i < len(instructions); i++ {
+				next := append(append([]Instruction{}, curr...), instructions[i])
+				backtrack(next)
+			}
 		}
+		backtrack(nil)
+	}()
 
-		for i := start; i < len(instructions); i++ {
-			next := instructions[i].Execute(input)
-			nextPath := append(path, i)
+	return out
+}
 
-			results[next] = append(results[next], nextPath)
+func Calculate(instructions []Instruction) int {
+	var (
+		seen  = make(map[string]struct{})
+		total = 0
+	)
 
-			generate(i, depth+1, next, nextPath)
+	pr := Permutations(instructions)
+	for p := range pr {
+		for i := 1; i < 4; i++ {
+			ex := ExecuteInstructions(p[:i])
+			if _, ok := seen[ex]; !ok {
+				seen[ex] = struct{}{}
+				exi, _ := strconv.Atoi(ex)
+				total += exi
+			}
 		}
 	}
 
-	generate(0, 0, "0", nil)
-
-	return results
+	return total
 }

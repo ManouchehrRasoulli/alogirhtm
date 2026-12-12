@@ -1,17 +1,19 @@
 package day5
 
 import (
-	"strconv"
 	"testing"
 )
 
-func TestCombinationsSamplePart1(t *testing.T) {
+func TestCalculateSamplePart1(t *testing.T) {
 	instructions := Parse(sample)
-	val := Combinations(instructions)
-	total := 0
-	for k, _ := range val {
-		ki, _ := strconv.Atoi(k)
-		total += ki
+	val := Calculate(instructions)
+	if val != 4268 {
+		t.Fatalf("Calculate() = %d, want 4268", val)
 	}
-	t.Logf("Combinations total: %d", total)
+}
+
+func TestCalculatePuzzlePart1(t *testing.T) {
+	instructions := Parse(puzzle)
+	val := Calculate(instructions)
+	t.Log(val) //17952
 }
