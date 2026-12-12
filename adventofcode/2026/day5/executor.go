@@ -60,3 +60,28 @@ func Calculate(instructions []Instruction) int {
 
 	return total
 }
+
+func CalculateAll(instructions []Instruction) int {
+	var (
+		seen  = map[string]struct{}{"0": {}}
+		queue = []string{"0"}
+		total = 0
+	)
+
+	for len(queue) > 0 {
+		curr := queue[0]
+		queue = queue[1:]
+		for _, inst := range instructions {
+			next := inst.Execute(curr)
+			if _, ok := seen[next]; ok {
+				continue
+			}
+			seen[next] = struct{}{}
+			queue = append(queue, next)
+			n, _ := strconv.Atoi(next)
+			total += n
+		}
+	}
+
+	return total
+}

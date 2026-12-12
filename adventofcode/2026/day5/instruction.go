@@ -24,7 +24,12 @@ func (a Append) Execute(input string) string {
 		return a.value
 	}
 
-	return input + a.value
+	nv := input + a.value
+	if len(nv) > 4 {
+		return input
+	}
+
+	return nv
 }
 
 func (a Append) String() string {
@@ -45,7 +50,11 @@ func (a Multiply) Execute(input string) string {
 	}
 	ip, _ := strconv.Atoi(input)
 	vp, _ := strconv.Atoi(a.value)
-	return strconv.Itoa(ip * vp)
+	nv := strconv.Itoa(ip * vp)
+	if len(nv) > 4 {
+		return input
+	}
+	return nv
 }
 
 func (a Multiply) String() string {
@@ -83,7 +92,19 @@ type Replace struct {
 var _ Instruction = &Replace{}
 
 func (a Replace) Execute(input string) string {
-	return strings.Replace(input, a.source, a.target, -1)
+	nv := strings.Replace(input, a.source, a.target, -1)
+	if nv == "" {
+		nv = "0"
+	}
+	n, err := strconv.Atoi(nv)
+	if err != nil {
+		return input
+	}
+	nv = strconv.Itoa(n)
+	if len(nv) > 4 {
+		return input
+	}
+	return nv
 }
 
 func (a Replace) String() string {
@@ -99,6 +120,9 @@ var _ Instruction = &Oct{}
 func (o Oct) Execute(input string) string {
 	ip, _ := strconv.Atoi(input)
 	is := strconv.FormatInt(int64(ip), 8)
+	if len(is) > 4 {
+		return input
+	}
 	ds, _ := strconv.ParseInt(is, 10, 64)
 	return strconv.Itoa(int(ds))
 }

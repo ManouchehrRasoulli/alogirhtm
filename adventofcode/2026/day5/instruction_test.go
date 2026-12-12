@@ -13,9 +13,15 @@ func TestAppend_Execute(t *testing.T) {
 	}{
 		{
 			name:  "append to number",
+			input: "12",
+			value: "3",
+			want:  "123",
+		},
+		{
+			name:  "append exceeding four digits is a no-op",
 			input: "123",
 			value: "45",
-			want:  "12345",
+			want:  "123",
 		},
 		{
 			name:  "append to zero",
@@ -98,11 +104,13 @@ func TestReplace_Execute(t *testing.T) {
 		target string
 		want   string
 	}{
-		{name: "replace substring", input: "12345", source: "3", target: "9", want: "12945"},
-		{name: "replace multiple occurrences", input: "12121", source: "1", target: "9", want: "92929"},
-		{name: "replace with empty", input: "12345", source: "3", target: "", want: "1245"},
-		{name: "no match", input: "12345", source: "6", target: "9", want: "12345"},
-		{name: "empty input", input: "", source: "1", target: "9", want: ""},
+		{name: "replace substring", input: "1234", source: "3", target: "9", want: "1294"},
+		{name: "replace multiple occurrences", input: "1212", source: "1", target: "9", want: "9292"},
+		{name: "replace with empty", input: "1234", source: "3", target: "", want: "124"},
+		{name: "no match", input: "1234", source: "6", target: "9", want: "1234"},
+		{name: "empty input", input: "", source: "1", target: "9", want: "0"},
+		{name: "normalize leading zeros", input: "101", source: "1", target: "0", want: "0"},
+		{name: "exceeding four digits is a no-op", input: "9999", source: "9", target: "99", want: "9999"},
 	}
 
 	for _, tt := range tests {
