@@ -43,26 +43,3 @@ func ParseGraph(input string, g *Graph) {
 		}
 	}
 }
-
-func ParseNodes(input string) map[string]*Node {
-	var (
-		parent = make(map[string][]string)
-		nodes  = make(map[string]*Node)
-		lines  = strings.Split(input, "\n")
-	)
-
-	for _, line := range lines {
-		switch {
-		case atPattern.MatchString(line):
-			param := atPattern.FindStringSubmatch(line)
-		case offsetPattern.MatchString(line):
-			param := offsetPattern.FindStringSubmatch(line)
-		case betweenPattern.MatchString(line):
-			param := betweenPattern.FindStringSubmatch(line)
-		default:
-			panic("unknown sentence format: " + line)
-		}
-	}
-
-	return nodes
-}
