@@ -89,7 +89,7 @@ func TestTopologicalSort(t *testing.T) {
 			g := NewGraph()
 
 			for _, edge := range tt.edges {
-				g.AddEdge(edge[0], edge[1])
+				g.AddEdge(edge[0], edge[1], [2]int{0, 0})
 			}
 
 			got, err := g.TopologicalSort()
