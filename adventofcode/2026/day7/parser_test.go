@@ -2,9 +2,9 @@ package day7
 
 import "testing"
 
-func TestParse(t *testing.T) {
+func TestParseGraph(t *testing.T) {
 	g := NewGraph()
-	Parse(puzzle, g)
+	ParseGraph(puzzle, g)
 	t.Log(g.TopologicalSort())
 	t.Log(g.GetNodeLat("H"))
 	t.Log(g.InputEdges("G"))
