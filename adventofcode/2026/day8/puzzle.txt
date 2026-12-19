@@ -1,0 +1,3 @@
+Seed: mjncshkq
+Password start: 1405
+Password length: 16
