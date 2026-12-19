@@ -1,18 +1,18 @@
 package day8
 
-import "slices"
+import (
+	"slices"
+)
 
 func Password(seed []byte, step, psi, psl int) []byte {
-	if step == 0 {
-		step = 1
-	}
-
-	if len(seed) > psi+psl {
-		return seed[psi-1 : psi+psl-1]
+	if step == psi {
+		return seed[:psl]
 	}
 
 	idx := make([]byte, step)
-	copy(idx, seed[step-1:2*step-1])
+	copy(idx, seed[:step])
 	slices.Reverse(idx)
-	return Password(append(seed, idx...), step+1, psi, psl)
+	seed = append(seed, idx...)
+	seed = seed[1:]
+	return Password(seed, step+1, psi, psl)
 }
